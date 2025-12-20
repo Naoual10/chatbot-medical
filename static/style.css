@@ -1,0 +1,217 @@
+/* static/style.css → VERSION FINALE 2025 – Parfait pour ton chatbot médical */
+
+body,html{
+    height: 100%;
+    margin: 0;
+    background: #2c3e50;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ecf0f1;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width: 340px;
+    background: #2c3e50;
+    color: white;
+    position: fixed;
+    height: 100%;
+    overflow-y: auto;
+    padding: 25px;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.5);
+    z-index: 1000;
+}
+
+.sidebar h3{
+    margin: 0 0 25px;
+    font-size: 26px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* NEW CONVERSATION BUTTON – BLEU */
+.new-chat-btn{
+    width: 100%;
+    padding: 16px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 25px;
+}
+.new-chat-btn:hover{
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+/* HISTORY ITEMS */
+.history-item{
+    padding: 16px;
+    background: rgba(255,255,255,0.1);
+    margin: 12px 0;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+    border-left: 4px solid transparent;
+}
+.history-item:hover{
+    background: rgba(255,255,255,0.18);
+}
+.history-item.active{
+    background: #3498db;
+    border-left-color: #2980b9;
+    font-weight: bold;
+}
+
+/* DELETE BUTTON – ROUGE */
+.delete-btn{
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #2980b9;
+    color: white;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    opacity: 0;
+    transition: 0.3s;
+}
+.history-item:hover .delete-btn{
+    opacity: 1;
+}
+.delete-btn:hover{
+    background: #c0392b;
+    transform: scale(1.1);
+}
+
+/* LOGOUT BUTTON */
+.sidebar a[href="/logout"]{
+    display: block;
+    text-align: center;
+    padding: 14px;
+    background: rgba(231,76,60,0.15);
+    color: #e74c3c;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+.sidebar a[href="/logout"]:hover{
+    background: rgba(231,76,60,0.3);
+}
+
+/* MAIN CHAT */
+.main-chat{
+    margin-left: 340px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header{
+    background: #3498db;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.chat-header h2{
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.chat-header p{
+    margin: 10px 0 0;
+    opacity: 0.9;
+    font-size: 16px;
+}
+
+.chat-body{
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px;
+    background: #34495e;
+}
+
+.chat-footer{
+    background: #2c3e50;
+    padding: 25px;
+    border-top: 3px solid #3498db;
+}
+
+/* BIG INPUT BAR – EXACTLY LIKE BEFORE */
+.type_msg{
+    background-color: rgba(0,0,0,0.3) !important;
+    border: 0 !important;
+    color: white !important;
+    height: 70px !important;
+    font-size: 18px !important;
+    border-radius: 35px !important;
+    padding: 20px 25px !important;
+}
+.type_msg:focus{
+    box-shadow: 0 0 20px rgba(52,152,219,0.6) !important;
+    border: 2px solid #3498db !important;
+}
+
+.send_btn{
+    background: #3498db !important;
+    color: white !important;
+    border: none !important;
+    height: 70px;
+    width: 70px;
+    border-radius: 50% !important;
+    font-size: 26px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.send_btn:hover{
+    background: #2980b9 !important;
+    transform: scale(1.1);
+}
+
+/* MESSAGES */
+.msg{
+    max-width: 78%;
+    padding: 16px 22px;
+    border-radius: 22px;
+    margin: 12px 0;
+    word-wrap: break-word;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+.msg-user{
+    background: #3498db;
+    color: white;
+    margin-left: auto;
+}
+.msg-bot{
+    background: #82ca9d;
+    color: white;
+    margin-right: auto;
+}
+
+/* EMPTY STATE */
+.empty-chat{
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+    margin-top: 120px;
+}
+.empty-chat i{
+    font-size: 90px;
+    opacity: 0.3;
+    margin-bottom: 20px;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-track{background:rgba(0,0,0,0.1);}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.3);border-radius:4px;}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,0.5);}
